@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LOML For Muneeb ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: radial-gradient(circle at 50% 50%, #1a1a2e, #0f0c29);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+h1, h2 {
+  font-family: 'Pacifico', cursive;
+  text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ffb347;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  margin: 15px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(45deg, #ff6ea1, #ffb347);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff6ea1, 0 0 30px #ffb347;
+}
+
+.hidden { display: none; }
+
+#heart {
+  position: fixed;
+  font-size: 24px;
+  animation: float 5s linear infinite;
+  z-index: 999;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(0deg); }
+  to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+#finalPopup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.85);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #ff4d6d;
+  z-index: 1000;
+  animation: popup 1s ease forwards;
+}
+
+@keyframes popup {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.gradient-text {
+  background: linear-gradient(45deg, #ff6ea1, #ffb347, #ff69b4, #00f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #fff; }
+  to { text-shadow: 0 0 20px #ff4d6d, 0 0 30px #ffb347; }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+<h1 class="gradient-text">👀 Aaj apke liye kuch special dikhana hai…</h1>
+<p class="gradient-text" style="font-size:20px;">Ready ho?</p>
+<button onclick="page2()">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+<h2 class="gradient-text">😏 Pakka ready ho?</h2>
+<p style="font-size:18px;">Last chance hai… wapis ja skte ho 😂</p>
+<button onclick="page3()">Continue</button>
+</div>
+
+<!-- EMOTIONAL + ROMANTIC PAGE -->
+<div id="page3" class="hidden">
+<h2 class="gradient-text">💖 LOML 💖</h2>
+<p style="font-size:18px; line-height:1.6;">
+ykw in start we were not so close na ek dusry ko janty na kuch  
+but day by day ek dusry k itna close ho gye pta hi ni chla  
+even now can't live without eachother  
+
+<br><br>
+
+itni larai krty but phr bh at the end osy solve kr lety hein  
+i love you so much Muneeb 💖  
+
+<br><br>
+
+if i ever hurt you from my mistake gussa ni kya kro  
+ek bar smjhny ki koshish too kya kro  
+
+<br><br>
+
+kash mei wo sab thk kr skti jo apki life mei chl rha ha  
+i wish ham infuture sat ho  
+
+<br><br>
+
+ik boht mushkil ha even kbi kbi impossible bh lgty  
+lkn we will try our bestt  
+
+<br><br>
+
+ykw youre my best choice  
+youre very important to me  
+i love you from my whole heart 💖  
+
+<br><br>
+
+ye ni socha kro pyar ni krti ya esa kuch bh  
+i wish sab kuch thk ho jyee jaldii saa  
+
+<br><br>
+mwahhhh 💋
+</p>
+<button onclick="showFinal()">💖 Reveal Surprise 💖</button>
+</div>
+
+<!-- FINAL POPUP -->
+<div id="finalPopup">
+<h2 class="gradient-text">❤️ I LOVE YOU MUNEEB ❤️</h2>
+<p style="font-size:20px; line-height:1.6;">
+I wish apki life itni achi ho jaye… itni zyada achi ke apne kabhi expect bhi na ki ho 💖<br>
+Youuu 💕
+</p>
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" autoplay></audio>
+
+<script>
+function page2() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+function page3() {
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page3").classList.remove("hidden");
+}
+
+function showFinal() {
+  document.getElementById("finalPopup").style.display = "block";
+  document.getElementById("music").play();
+  hearts();
+}
+
+function hearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.id = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.color = `hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
